@@ -26,7 +26,11 @@ export const metadata: Metadata = {
     siteName: "株式会社石山建設",
   },
   verification: {
-    google: "0twRVrdQcef1NEvXFXNqT7TGoScizYSppIlCIaCmK_0",
+    google: [
+      "0twRVrdQcef1NEvXFXNqT7TGoScizYSppIlCIaCmK_0",
+      // 会社のGoogleアカウント（2026-11-30 追加）
+      "QYEH7FV051tklShFghHLC1ySFPAriPpR4a0f0Xc-Tjs",
+    ],
   },
 };
 
