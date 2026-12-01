@@ -174,8 +174,14 @@ export default async function EventDetailPage({ params }: Props) {
                 <p className="section-label mb-3">Reservation</p>
                 <h2 className="font-serif text-primary text-2xl sm:text-3xl font-bold">来場予約</h2>
                 <div className="divider mx-auto" />
-                {/* 「予約制」と確認できたイベントだけ予約制と書く */}
-                {event.capacity.includes("予約制") ? (
+                {event.reservationUrl ? (
+                  <p className="text-muted text-sm leading-relaxed">
+                    ご来場の予約は、Googleフォームで受け付けています。
+                    <br />
+                    希望の日時が重なった場合は、担当者からご連絡します。
+                  </p>
+                ) : event.capacity.includes("予約制") ? (
+                  // 「予約制」と確認できたイベントだけ予約制と書く
                   <p className="text-muted text-sm leading-relaxed">
                     見学会への来場はご予約制となっております。
                     <br />
@@ -191,17 +197,41 @@ export default async function EventDetailPage({ params }: Props) {
               </div>
             </FadeIn>
 
-            <FadeIn className="mb-12">
-              <p className="text-sm font-medium text-primary text-center mb-4">開催日程カレンダー</p>
-              <GoogleCalendarEmbed />
-            </FadeIn>
+            {event.reservationUrl ? (
+              // Instagramと同じGoogleフォームへ案内する（申し込みを1か所に集める）
+              <FadeIn>
+                <div className="text-center">
+                  <a
+                    href={event.reservationUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 min-h-[56px] bg-accent text-white font-sans font-bold text-base tracking-widest px-12 py-4 hover:bg-accent/90 transition-colors"
+                  >
+                    予約フォームを開く <span aria-hidden="true">↗</span>
+                  </a>
+                  <p className="text-muted text-xs mt-4 leading-relaxed">
+                    Googleフォームが新しいタブで開きます。
+                    <br />
+                    お電話でのご予約：フリーダイヤル{" "}
+                    <a href="tel:0800-222-1480" className="underline">0800-222-1480</a>（平日 9:00〜17:30）
+                  </p>
+                </div>
+              </FadeIn>
+            ) : (
+              <>
+                <FadeIn className="mb-12">
+                  <p className="text-sm font-medium text-primary text-center mb-4">開催日程カレンダー</p>
+                  <GoogleCalendarEmbed />
+                </FadeIn>
 
-            <FadeIn>
-              <p className="text-sm font-medium text-primary mb-6 border-b border-border pb-3">
-                予約申込フォーム
-              </p>
-              <ReservationForm eventTitle={event.title} />
-            </FadeIn>
+                <FadeIn>
+                  <p className="text-sm font-medium text-primary mb-6 border-b border-border pb-3">
+                    予約申込フォーム
+                  </p>
+                  <ReservationForm eventTitle={event.title} />
+                </FadeIn>
+              </>
+            )}
           </div>
         </section>
 

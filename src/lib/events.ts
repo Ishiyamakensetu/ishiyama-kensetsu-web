@@ -21,6 +21,8 @@ export type EventItem = {
   /** 詳細ギャラリー。src・alt・説明。縦写真は portrait: true */
   gallery?: { src: string; alt: string; caption?: string; portrait?: boolean }[];
   photos?: string[];
+  /** 外部の予約フォーム（Googleフォームなど）。あれば、HPの予約フォームの代わりにこちらへ案内する */
+  reservationUrl?: string;
   body?: string;
   eventDates?: string[]; // カレンダー表示用 ISO形式 "2026-07-04"
 };
@@ -37,6 +39,8 @@ export const upcomingEvents: EventItem[] = [
     time: "各日10:00〜17:00",
     place: "網走市向陽ヶ丘2丁目",
     capacity: "", // 定員・受付方式は未確定（確定資料が見つかるまで出さない）
+    // Instagramと同じGoogleフォームで受け付ける（12/2 石山さんの指示。申し込みを1か所に集める）
+    reservationUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfpK6fdgwdkRKx4jAS-NtM4Vw3-43nFpEvv5DqoOXSKrrcPNQ/viewform",
     desc: "梁のある吹き抜け、薪ストーブのあるリビング、猫が歩く高い場所。網走市向陽ヶ丘で、暮らしの工夫を感じられる新築住宅をご覧いただけます。",
     tags: ["新築完成見学会", "網走市", "薪ストーブ", "吹き抜け", "猫と暮らす家"],
     // 会場写真（12/1 石山さん提供）。人物が写る写真は掲載の了承を確認するまで使わない
