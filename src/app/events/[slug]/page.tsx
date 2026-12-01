@@ -6,6 +6,7 @@ import { blogs } from "@/lib/blogs";
 import { upcomingEvents } from "@/lib/events";
 import GoogleCalendarEmbed from "@/components/events/GoogleCalendarEmbed";
 import ReservationForm from "@/components/events/ReservationForm";
+import EventGallery from "@/components/events/EventGallery";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -21,7 +22,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const blog = blogs.find((b) => b.slug === slug);
   if (blog) return { title: blog.title, description: blog.desc };
   const event = upcomingEvents.find((e) => e.slug === slug);
-  if (event) return { title: event.title, description: event.desc };
+  if (event)
+    return {
+      title: event.title,
+      description: event.desc,
+      openGraph: event.mainPhoto
+        ? { title: event.title, description: event.desc, images: [event.mainPhoto] }
+        : undefined,
+    };
   return { title: "イベント・ブログ" };
 }
 
@@ -62,18 +70,31 @@ export default async function EventDetailPage({ params }: Props) {
               </Link>
               <span className="text-muted/50 text-xs">/</span>
               <span className="text-xs px-2 py-0.5 font-sans font-medium bg-accent text-white">
-                {event.type}
+                {event.label ?? event.type}
               </span>
             </div>
-            <h1 className="font-serif text-primary text-2xl sm:text-3xl lg:text-4xl font-bold leading-snug mb-6">
+            <h1 className="font-serif text-primary text-2xl sm:text-3xl lg:text-4xl font-bold leading-snug mb-4">
               {event.title}
             </h1>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-muted font-sans">
-              <div>{event.date}</div>
-              <div>{event.time}</div>
-              <div>{event.place}</div>
-              <div>{event.capacity}</div>
-            </div>
+            {event.lead && (
+              <p className="font-serif text-primary/85 text-lg sm:text-xl leading-relaxed mb-6">{event.lead}</p>
+            )}
+            {/* 空の項目（未確定の定員など）は出さない */}
+            <dl className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-muted font-sans">
+              {[
+                ["日程", event.date],
+                ["時間", event.time],
+                ["会場", event.place],
+                ["受付", event.capacity],
+              ]
+                .filter(([, v]) => v)
+                .map(([k, v]) => (
+                  <div key={k} className="flex gap-2">
+                    <dt className="sr-only">{k}</dt>
+                    <dd>{v}</dd>
+                  </div>
+                ))}
+            </dl>
             <div className="flex flex-wrap gap-2 mt-4">
               {event.tags.map((tag) => (
                 <span key={tag} className="bg-white text-muted text-xs px-2 py-0.5 font-sans border border-border">
@@ -89,7 +110,7 @@ export default async function EventDetailPage({ params }: Props) {
           <div className="max-w-3xl mx-auto px-4 pt-12 bg-cream">
             <Image
               src={event.mainPhoto}
-              alt={event.title}
+              alt={event.mainPhotoAlt ?? event.title}
               width={1200}
               height={800}
               sizes="(max-width: 768px) 100vw, 768px"
@@ -106,13 +127,21 @@ export default async function EventDetailPage({ params }: Props) {
             {event.body && (
               <FadeIn>
                 <div className="space-y-4">
-                  {event.body.split("\n\n").map((para, i) => (
+                  {event.body.split("\n\n").filter((para) => para !== event.lead).map((para, i) => (
                     <p key={i} className="text-muted text-sm leading-relaxed whitespace-pre-line">
                       {para}
                     </p>
                   ))}
                 </div>
               </FadeIn>
+            )}
+
+            {/* 見どころの写真（拡大はEscで閉じ、フォーカスが戻る） */}
+            {event.gallery && event.gallery.length > 0 && (
+              <div className="mt-12">
+                <h2 className="font-serif text-primary text-xl font-bold mb-6">見どころ</h2>
+                <EventGallery items={event.gallery} />
+              </div>
             )}
 
             {/* Additional photos */}
@@ -143,11 +172,20 @@ export default async function EventDetailPage({ params }: Props) {
                 <p className="section-label mb-3">Reservation</p>
                 <h2 className="font-serif text-primary text-2xl sm:text-3xl font-bold">来場予約</h2>
                 <div className="divider mx-auto" />
-                <p className="text-muted text-sm leading-relaxed">
-                  見学会への来場はご予約制となっております。
-                  <br />
-                  ご希望の日時をフォームよりお申し込みください。
-                </p>
+                {/* 「予約制」と確認できたイベントだけ予約制と書く */}
+                {event.capacity.includes("予約制") ? (
+                  <p className="text-muted text-sm leading-relaxed">
+                    見学会への来場はご予約制となっております。
+                    <br />
+                    ご希望の日時をフォームよりお申し込みください。
+                  </p>
+                ) : (
+                  <p className="text-muted text-sm leading-relaxed">
+                    ご来場のご希望は、下のフォームからお申し込みください。
+                    <br />
+                    担当者から折り返しご連絡します。送信だけでは予約は確定しません。
+                  </p>
+                )}
               </div>
             </FadeIn>
 
@@ -160,7 +198,7 @@ export default async function EventDetailPage({ params }: Props) {
               <p className="text-sm font-medium text-primary mb-6 border-b border-border pb-3">
                 予約申込フォーム
               </p>
-              <ReservationForm />
+              <ReservationForm eventTitle={event.title} />
             </FadeIn>
           </div>
         </section>

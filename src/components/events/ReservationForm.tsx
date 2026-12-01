@@ -50,7 +50,7 @@ const inputClass =
 const selectClass =
   "border border-gray-300 px-2 py-2 text-sm text-primary focus:outline-none focus:border-accent transition-colors bg-white";
 
-export default function ReservationForm() {
+export default function ReservationForm({ eventTitle }: { eventTitle?: string } = {}) {
   const [state, handleSubmit] = useForm(FORM_ID);
   const [zipcode, setZipcode] = useState("");
   const [address, setAddress] = useState("");
@@ -89,6 +89,8 @@ export default function ReservationForm() {
   return (
     <form onSubmit={handleSubmit} className="w-full">
       <input type="hidden" name="_subject" value="【来場予約】石山建設 見学会予約申込" />
+      {/* どのイベントへの申し込みか、受け取った側で分かるようにする */}
+      {eventTitle && <input type="hidden" name="event" value={eventTitle} />}
 
       <div className="border-t border-gray-200">
         {/* お名前 */}

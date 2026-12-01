@@ -6,16 +6,43 @@ export type EventItem = {
   date: string;
   time: string;
   place: string;
+  /** 定員・受付方式。根拠がなければ空文字にする（詳細ページで非表示） */
   capacity: string;
   desc: string;
   tags: string[];
+  /** 詳細ページの種別表示（省略時は type） */
+  label?: string;
+  /** 詳細ページの見出しコピー（H1の下に出す） */
+  lead?: string;
   mainPhoto?: string;
+  mainPhotoAlt?: string;
+  /** 詳細ギャラリー。src・alt・説明。縦写真は portrait: true */
+  gallery?: { src: string; alt: string; caption?: string; portrait?: boolean }[];
   photos?: string[];
   body?: string;
   eventDates?: string[]; // カレンダー表示用 ISO形式 "2026-07-04"
 };
 
 export const upcomingEvents: EventItem[] = [
+  {
+    id: 2,
+    slug: "koyogaoka-open-house-2026",
+    type: "見学会",
+    label: "新築完成見学会",
+    title: "新築完成見学会｜網走市向陽ヶ丘",
+    lead: "薪ストーブと、猫と暮らす吹き抜けの家。",
+    date: "2026年12月5日（土）・6日（日）",
+    time: "各日10:00〜17:00",
+    place: "網走市向陽ヶ丘2丁目",
+    capacity: "", // 定員・受付方式は未確定（確定資料が見つかるまで出さない）
+    desc: "梁のある吹き抜け、薪ストーブのあるリビング、猫が歩く高い場所。網走市向陽ヶ丘で、暮らしの工夫を感じられる新築住宅をご覧いただけます。",
+    tags: ["新築完成見学会", "網走市", "薪ストーブ", "吹き抜け", "猫と暮らす家"],
+    // 会場写真5枚は受け取り後に public/images/events/ へ配置して設定する
+    // mainPhoto: "/images/events/koyogaoka-living-main.webp",
+    gallery: [],
+    body: "薪ストーブと、猫と暮らす吹き抜けの家。\n\n網走市向陽ヶ丘で、新築住宅の完成見学会を開催します。\n\n梁が見える吹き抜けと、薪ストーブのあるリビング。ダイニングからつながる空間や、高い場所を歩く猫の姿に、この家の暮らしが感じられます。\n\n写真だけでは伝わりにくい広がりや素材の質感を、実際の住まいでご覧ください。\n\n開催日：2026年12月5日（土）・6日（日）\n時間：各日10:00〜17:00\n会場：網走市向陽ヶ丘2丁目\n\nご来場については、下の案内をご確認ください。",
+    eventDates: ["2026-12-05", "2026-12-06"],
+  },
   {
     id: 1,
     slug: "sauna-renovation-viewing",

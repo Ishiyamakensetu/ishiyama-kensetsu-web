@@ -93,20 +93,23 @@ export default async function HomePage() {
   return (
     <div className="bg-paper text-ink">
       {/* ② ヒーロー */}
-      <section className="relative min-h-[80svh] md:min-h-[85svh] overflow-hidden bg-sumi">
-        <Image
-          src="/images/stitch/hero-dusk.jpg"
-          alt="夕暮れに灯りがともる、片流れ屋根の白い住まいの外観"
-          fill
-          priority
-          sizes="100vw"
-          quality={80}
-          className="object-cover object-[38%_center] md:object-[45%_center]"
-        />
-        {/* 文字の読みやすさに必要な部分だけ暗くする */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-black/25 md:bg-gradient-to-l md:from-black/45 md:via-transparent md:to-black/20" />
+      {/* スマホ：写真は横長のまま（家の形が分かるように）、文字と導線は写真の下。PC：写真を全面に敷く */}
+      <section className="relative md:min-h-[85svh] overflow-hidden bg-sumi">
+        <div className="relative mt-16 aspect-[4/3] md:mt-0 md:absolute md:inset-0 md:aspect-auto">
+          <Image
+            src="/images/stitch/hero-dusk.jpg"
+            alt="夕暮れに灯りがともる、片流れ屋根の白い住まいの外観"
+            fill
+            priority
+            sizes="100vw"
+            quality={80}
+            className="object-cover object-[45%_center]"
+          />
+          {/* 文字の読みやすさに必要な部分だけ暗くする（PCのみ） */}
+          <div className="hidden md:block absolute inset-0 bg-gradient-to-l from-black/45 via-transparent to-black/20" />
+        </div>
 
-        <div className="relative z-10 min-h-[80svh] md:min-h-[85svh] max-w-[1320px] mx-auto px-5 md:px-8 min-[1100px]:px-14 flex flex-col justify-end md:justify-center pb-10 md:pb-0 pt-24">
+        <div className="relative z-10 md:min-h-[85svh] max-w-[1320px] mx-auto px-5 md:px-8 min-[1100px]:px-14 flex flex-col md:justify-center pt-8 pb-12 md:pb-0 md:pt-24">
           <div className="md:absolute md:right-14 md:top-28 min-[1100px]:right-20 md:flex md:flex-row-reverse md:gap-8 md:items-start">
             <h1 className="font-serif text-white font-medium tracking-[0.12em] leading-[1.6] text-[1.75rem] sm:text-4xl md:[writing-mode:vertical-rl] md:text-[2.6rem] min-[1100px]:text-5xl md:leading-[1.9]">
               家づくりで、<br />物語をつくる。
@@ -313,13 +316,29 @@ export default async function HomePage() {
               {openEvents.length > 0 ? (
                 <ul className="mt-4 space-y-4">
                   {openEvents.map((e) => (
-                    <li key={e.slug} className="bg-paper-surface border border-line p-5">
-                      <p className="text-xs text-ink-muted tracking-[0.06em]">{e.type}</p>
+                    <li key={e.slug} className="bg-paper-surface border border-line">
+                      {/* 写真の上に文字は重ねない */}
+                      {e.mainPhoto && (
+                        <div className="relative aspect-[3/2] overflow-hidden bg-paper-tag">
+                          <Image
+                            src={e.mainPhoto}
+                            alt={e.mainPhotoAlt ?? e.title}
+                            fill
+                            sizes="(max-width: 1100px) 100vw, 40vw"
+                            quality={75}
+                            className="object-cover"
+                          />
+                        </div>
+                      )}
+                      <div className="p-5">
+                      <p className="text-xs text-ink-muted tracking-[0.06em]">{e.label ?? e.type}</p>
                       <p className="font-serif text-ink mt-1">{e.title}</p>
-                      <p className="text-sm text-ink-secondary mt-2">{e.date}</p>
+                      {e.lead && <p className="text-sm text-ink-secondary mt-2 leading-relaxed">{e.lead}</p>}
+                      <p className="text-sm text-ink-secondary mt-2">{e.date}{e.time ? `　${e.time}` : ""}</p>
                       <Link href={`/events/${e.slug}`} className="inline-flex items-center gap-2 mt-3 min-h-[44px] text-sm text-ink border-b border-ink">
                         詳細・予約 <span aria-hidden="true">→</span>
                       </Link>
+                      </div>
                     </li>
                   ))}
                 </ul>
@@ -336,7 +355,7 @@ export default async function HomePage() {
             <div className="mt-12">
               <h3 className="font-serif text-ink text-lg tracking-[0.04em]">住まいのご相談</h3>
               <p className="mt-4 text-ink-secondary leading-relaxed text-[0.95rem]">
-                新築・フルリフォーム・大工造作のご相談を受け付けています。右のフォームのほか、お電話でもどうぞ。
+                新築・フルリフォーム・大工造作のご相談を受け付けています。お申し込みフォームのほか、お電話でもどうぞ。
               </p>
               <p className="mt-4">
                 <a href="tel:0152-44-2832" className="font-serif text-ink text-2xl tracking-[0.06em]">0152-44-2832</a>
