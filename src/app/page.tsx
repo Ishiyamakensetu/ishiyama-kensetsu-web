@@ -10,6 +10,8 @@ import { fetchInstagramPosts } from "@/lib/instagram";
 import { manualInstagramPhotos } from "@/lib/instagram-manual";
 
 const INSTAGRAM_URL = "https://www.instagram.com/ishiyama_kensetsu/";
+// トップに出すInstagramの投稿数（最新の投稿から自動。12/1 石山さんの指示で3件）
+const IG_COUNT = 3;
 
 export const metadata: Metadata = {
   title: "株式会社石山建設 | 家づくりで、物語をつくる",
@@ -80,7 +82,7 @@ const trustLinks = [
 
 export default async function HomePage() {
   // APIトークンがあれば最新の投稿、なければ instagram-manual.ts の写真（既存と同じ仕組み）
-  const igPosts = await fetchInstagramPosts(6);
+  const igPosts = await fetchInstagramPosts(IG_COUNT);
   const igItems =
     igPosts.length > 0
       ? igPosts.map((p) => ({
@@ -274,8 +276,8 @@ export default async function HomePage() {
                 @ishiyama_kensetsu をフォロー <span aria-hidden="true">↗</span>
               </a>
             </div>
-            <ul className="grid grid-cols-2 sm:grid-cols-3 gap-3 md:gap-5">
-              {igItems.slice(0, 6).map((item, i) => (
+            <ul className="grid grid-cols-3 gap-2 sm:gap-3 md:gap-5">
+              {igItems.slice(0, IG_COUNT).map((item, i) => (
                 <li key={item.href + i}>
                   <a
                     href={item.href}
@@ -310,7 +312,7 @@ export default async function HomePage() {
         <div className="stitch-container grid grid-cols-1 min-[1100px]:grid-cols-12 gap-12 min-[1100px]:gap-16">
           <div className="min-[1100px]:col-span-5">
             <p className="caption-en mb-4">Open House &amp; Consultation</p>
-            <h2 className="stitch-heading text-ink">見学会・ご相談</h2>
+            <h2 className="stitch-heading text-ink">見学会・相談会</h2>
 
             <div className="mt-10">
               <h3 className="font-serif text-ink text-lg tracking-[0.04em]">見学会のご案内</h3>
@@ -356,10 +358,10 @@ export default async function HomePage() {
             <div className="mt-12">
               <h3 className="font-serif text-ink text-lg tracking-[0.04em]">住まいのご相談</h3>
               <p className="mt-4 text-ink-secondary leading-relaxed text-[0.95rem]">
-                新築・フルリフォーム・大工造作のご相談を受け付けています。お申し込みフォームのほか、お電話でもどうぞ。
+                新築・フルリフォーム・大工造作のご相談を受け付けています。お申し込みフォームのほか、フリーダイヤルでもどうぞ。
               </p>
               <p className="mt-4">
-                <a href="tel:0152-44-2832" className="font-serif text-ink text-2xl tracking-[0.06em]">0152-44-2832</a>
+                <a href="tel:0800-222-1480" className="font-serif text-ink text-2xl tracking-[0.06em]">0800-222-1480</a>
               </p>
               <p className="text-xs text-ink-muted mt-1">平日 9:00〜17:30</p>
             </div>

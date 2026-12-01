@@ -39,17 +39,11 @@ export default function ContactPage() {
               <div className="divider" />
               <div className="space-y-6">
                 <div>
-                  <p className="text-primary font-medium text-sm mb-1">電話</p>
-                  <a href="tel:0152-44-2832" className="text-primary text-xl font-bold hover:text-accent transition-colors font-sans">
-                    0152-44-2832
-                  </a>
-                  <p className="text-muted text-xs mt-1 font-sans">平日 9:00〜17:30（土日も対応可）</p>
-                </div>
-                <div>
                   <p className="text-primary font-medium text-sm mb-1">フリーダイヤル</p>
                   <a href="tel:0800-222-1480" className="text-primary text-xl font-bold hover:text-accent transition-colors font-sans">
                     0800-222-1480
                   </a>
+                  <p className="text-muted text-xs mt-1 font-sans">平日 9:00〜17:30（土日も対応可）</p>
                 </div>
                 <div>
                   <p className="text-primary font-medium text-sm mb-1">FAX</p>

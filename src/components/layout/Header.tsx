@@ -150,8 +150,8 @@ export default function Header() {
           >
             無料相談・見学会予約
           </Link>
-          <a href="tel:0152-44-2832" className="mt-4 text-center py-3 text-ink-secondary text-sm">
-            お電話 0152-44-2832（平日 9:00〜17:30）
+          <a href="tel:0800-222-1480" className="mt-4 text-center py-3 text-ink-secondary text-sm">
+            フリーダイヤル 0800-222-1480（平日 9:00〜17:30）
           </a>
         </nav>
       </div>

@@ -80,7 +80,7 @@ export default function ReservationForm({ eventTitle }: { eventTitle?: string } 
         <p className="text-muted text-sm leading-relaxed">
           担当者より改めてご連絡いたします。
           <br />
-          お急ぎの場合はお電話（0152-44-2832）へどうぞ。
+          お急ぎの場合はフリーダイヤル（0800-222-1480）へどうぞ。
         </p>
       </div>
     );

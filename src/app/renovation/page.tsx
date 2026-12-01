@@ -180,10 +180,10 @@ export default function RenovationPage() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
-              href="tel:0152-44-2832"
+              href="tel:0800-222-1480"
               className="flex items-center justify-center bg-white text-primary hover:bg-beige py-4 px-8 font-medium transition-colors tracking-wide text-sm"
             >
-              0152-44-2832
+              0800-222-1480
             </a>
             <Link
               href="/contact"

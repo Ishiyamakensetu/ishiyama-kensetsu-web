@@ -24,7 +24,7 @@ export default function Footer() {
             <address className="not-italic text-sm leading-relaxed space-y-1">
               <p>北海道網走市北3条西4丁目13番地3</p>
               <p>
-                TEL <a href="tel:0152-44-2832" className="underline-offset-4 hover:underline">0152-44-2832</a>
+                フリーダイヤル <a href="tel:0800-222-1480" className="underline-offset-4 hover:underline">0800-222-1480</a>
               </p>
               <p className="text-ink-muted text-xs">平日 9:00〜17:30</p>
             </address>
