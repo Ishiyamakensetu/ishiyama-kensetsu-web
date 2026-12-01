@@ -20,7 +20,8 @@ const categoryColors: Record<string, string> = {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const blog = blogs.find((b) => b.slug === slug);
-  if (blog) return { title: blog.title, description: blog.desc };
+  // 2021年の古いブログ記事はURLだけ残し、検索には出さない（12/1 石山さんの判断）
+  if (blog) return { title: blog.title, description: blog.desc, robots: { index: false, follow: true } };
   const event = upcomingEvents.find((e) => e.slug === slug);
   if (event)
     return {
@@ -30,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         ? { title: event.title, description: event.desc, images: [event.mainPhoto] }
         : undefined,
     };
-  return { title: "イベント・ブログ" };
+  return { title: "見学会・相談会" };
 }
 
 export async function generateStaticParams() {
@@ -51,7 +52,7 @@ export default async function EventDetailPage({ params }: Props) {
         <div className="text-center">
           <p className="text-muted mb-4">記事が見つかりませんでした。</p>
           <Link href="/events" className="text-accent hover:underline text-sm">
-            イベント・ブログ一覧へ →
+            見学会・相談会一覧へ →
           </Link>
         </div>
       </div>
@@ -66,7 +67,7 @@ export default async function EventDetailPage({ params }: Props) {
           <div className="max-w-3xl mx-auto">
             <div className="flex items-center gap-2 mb-4">
               <Link href="/events" className="text-muted text-xs hover:text-primary transition-colors font-sans">
-                イベント・ブログ
+                見学会・相談会
               </Link>
               <span className="text-muted/50 text-xs">/</span>
               <span className="text-xs px-2 py-0.5 font-sans font-medium bg-accent text-white">
@@ -207,7 +208,7 @@ export default async function EventDetailPage({ params }: Props) {
         <section className="py-12 px-4 bg-cream border-t border-border">
           <div className="max-w-3xl mx-auto">
             <Link href="/events" className="text-muted hover:text-primary text-sm transition-colors flex items-center gap-2">
-              ← イベント・ブログ一覧に戻る
+              ← 見学会・相談会一覧に戻る
             </Link>
           </div>
         </section>
@@ -222,7 +223,7 @@ export default async function EventDetailPage({ params }: Props) {
         <div className="max-w-3xl mx-auto">
           <div className="flex items-center gap-2 mb-4">
             <Link href="/events" className="text-muted text-xs hover:text-primary transition-colors font-sans">
-              イベント・ブログ
+              見学会・相談会
             </Link>
             <span className="text-muted/50 text-xs">/</span>
             <span className={`text-xs px-2 py-0.5 font-sans font-medium ${categoryColors[blog!.category] || "bg-beige text-muted"}`}>
@@ -293,7 +294,7 @@ export default async function EventDetailPage({ params }: Props) {
       <section className="py-12 px-4 bg-beige border-t border-border">
         <div className="max-w-3xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
           <Link href="/events" className="text-muted hover:text-primary text-sm transition-colors flex items-center gap-2">
-            ← イベント・ブログ一覧に戻る
+            ← 見学会・相談会一覧に戻る
           </Link>
           <Link
             href="/contact"

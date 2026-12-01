@@ -3,15 +3,13 @@ import Link from "next/link";
 import Image from "next/image";
 import FadeIn from "@/components/ui/FadeIn";
 import SlideIn from "@/components/ui/SlideIn";
-import BlogFilter from "@/components/events/BlogFilter";
 import { upcomingEvents } from "@/lib/events";
-import { blogs } from "@/lib/blogs";
 import PageHero from "@/components/ui/PageHero";
 
 export const metadata: Metadata = {
-  title: "イベント・ブログ",
+  title: "見学会・相談会",
   description:
-    "石山建設の完成見学会・相談会・住まいに関するブログ記事。網走市開催のイベント情報も随時更新。",
+    "石山建設の完成見学会・相談会のご案内。網走市で開催する見学会の日程と来場予約はこちら。",
 };
 
 export default function EventsPage() {
@@ -19,14 +17,14 @@ export default function EventsPage() {
     <>
       {/* Hero */}
       <PageHero>
-        <p className="section-label mb-4 text-accent">Events & Blog</p>
+        <p className="section-label mb-4 text-accent">Open House</p>
         <h1 className="font-serif text-primary text-4xl sm:text-5xl font-bold leading-tight mb-4">
-          イベント・ブログ
+          見学会・相談会
         </h1>
         <p className="text-muted text-sm leading-relaxed">
-          完成見学会・相談会の情報と、
+          完成見学会・相談会のご案内です。
           <br />
-          住まいに関するコラム・現場レポートをお届けします。
+          実際の住まいを見て、気になることを何でもご相談ください。
         </p>
       </PageHero>
 
@@ -36,7 +34,7 @@ export default function EventsPage() {
           <FadeIn>
           <div className="mb-10">
             <p className="section-label mb-3">Upcoming Events</p>
-            <h2 className="font-serif text-primary text-2xl sm:text-3xl font-bold">開催予定のイベント</h2>
+            <h2 className="font-serif text-primary text-2xl sm:text-3xl font-bold">見学会のご案内</h2>
             <div className="divider" />
           </div>
           </FadeIn>
@@ -81,17 +79,6 @@ export default function EventsPage() {
         </div>
       </section>
 
-      {/* Blog */}
-      <section className="py-20 px-4 bg-beige">
-        <div className="max-w-5xl mx-auto">
-          <FadeIn className="mb-8">
-            <p className="section-label mb-3">Blog</p>
-            <h2 className="font-serif text-primary text-2xl sm:text-3xl font-bold">ブログ・コラム</h2>
-            <div className="divider" />
-          </FadeIn>
-          <BlogFilter blogs={blogs} />
-        </div>
-      </section>
 
     </>
   );

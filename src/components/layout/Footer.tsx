@@ -5,7 +5,7 @@ const siteLinks = [
   { href: "/works", label: "施工事例" },
   { href: "/furniture", label: "大工造作" },
   { href: "/process", label: "家づくりの進め方" },
-  { href: "/events", label: "見学会・ブログ" },
+  { href: "/events", label: "見学会・相談会" },
   { href: "/company", label: "会社概要" },
 ];
 

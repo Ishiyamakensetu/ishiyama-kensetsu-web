@@ -1,6 +1,5 @@
 import type { MetadataRoute } from "next";
 import { upcomingEvents } from "@/lib/events";
-import { blogs } from "@/lib/blogs";
 import { newsList } from "@/lib/news";
 
 const BASE_URL = "https://www.ishiyama-kensetsu.jp";
@@ -28,13 +27,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  const blogPages = blogs.map((b) => ({
-    url: `${BASE_URL}/events/${b.slug}`,
-    lastModified: new Date(),
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
-  }));
-
   const newsPages = newsList.map((n) => ({
     url: `${BASE_URL}/news/${n.slug}`,
     lastModified: new Date(),
@@ -42,5 +34,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  return [...staticPages, ...eventPages, ...blogPages, ...newsPages];
+  return [...staticPages, ...eventPages, ...newsPages];
 }

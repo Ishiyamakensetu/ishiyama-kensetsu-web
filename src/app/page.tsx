@@ -345,11 +345,11 @@ export default async function HomePage() {
                 </ul>
               ) : (
                 <p className="mt-4 text-ink-secondary leading-relaxed text-[0.95rem]">
-                  現在、受付中の見学会はありません。日程が決まりましたら、見学会・ブログのページでお知らせします。
+                  現在、受付中の見学会はありません。日程が決まりましたら、見学会・相談会のページでお知らせします。
                 </p>
               )}
               <Link href="/events" className="inline-flex items-center gap-2 mt-4 min-h-[44px] text-sm text-ink border-b border-ink">
-                見学会・ブログを見る <span aria-hidden="true">→</span>
+                見学会・相談会を見る <span aria-hidden="true">→</span>
               </Link>
             </div>
 
