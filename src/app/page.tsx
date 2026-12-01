@@ -109,8 +109,9 @@ export default async function HomePage() {
           <div className="hidden md:block absolute inset-0 bg-gradient-to-l from-black/45 via-transparent to-black/20" />
         </div>
 
-        <div className="relative z-10 md:min-h-[85svh] max-w-[1320px] mx-auto px-5 md:px-8 min-[1100px]:px-14 flex flex-col md:justify-center pt-8 pb-12 md:pb-0 md:pt-24">
-          <div className="md:absolute md:right-14 md:top-28 min-[1100px]:right-20 md:flex md:flex-row-reverse md:gap-8 md:items-start">
+        <div className="relative z-10 md:min-h-[85svh] max-w-[1320px] mx-auto px-5 md:px-8 min-[1100px]:px-14 flex flex-col md:justify-between md:items-end pt-8 pb-12 md:pt-28 md:pb-12 min-[1100px]:pr-20">
+          {/* PC：縦書きは右上、案内は右下。高さが足りないときは重ならずに下へ伸びる */}
+          <div className="md:flex md:flex-row-reverse md:gap-8 md:items-start">
             <h1 className="font-serif text-white font-medium tracking-[0.12em] leading-[1.6] text-[1.75rem] sm:text-4xl md:[writing-mode:vertical-rl] md:text-[2.6rem] min-[1100px]:text-5xl md:leading-[1.9]">
               家づくりで、<br />物語をつくる。
             </h1>
@@ -120,7 +121,7 @@ export default async function HomePage() {
           </div>
 
           {/* 右下の控えめな導線 */}
-          <div className="mt-8 md:mt-0 md:absolute md:right-14 md:bottom-12 min-[1100px]:right-20 md:w-[300px] bg-white/12 backdrop-blur-md border border-white/25 p-5 text-white">
+          <div className="mt-8 md:mt-10 md:w-[300px] bg-white/12 backdrop-blur-md border border-white/25 p-5 text-white">
             <p className="caption-en text-white/75 mb-3">Ishiyama Construction</p>
             <div className="flex flex-col gap-2">
               <Link href="/contact" className="flex items-center justify-between min-h-[44px] border-b border-white/30 text-sm tracking-[0.06em] hover:text-white/80">
