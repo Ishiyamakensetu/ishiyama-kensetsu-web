@@ -6,6 +6,10 @@ import WorksArchive, { type WorkCard } from "@/components/home/WorksArchive";
 import ContactForm from "@/components/contact/ContactForm";
 import { upcomingEvents } from "@/lib/events";
 import { publishedWorks, CATEGORY_LABEL } from "@/lib/works";
+import { fetchInstagramPosts } from "@/lib/instagram";
+import { manualInstagramPhotos } from "@/lib/instagram-manual";
+
+const INSTAGRAM_URL = "https://www.instagram.com/ishiyama_kensetsu/";
 
 export const metadata: Metadata = {
   title: "株式会社石山建設 | 家づくりで、物語をつくる",
@@ -74,7 +78,18 @@ const trustLinks = [
   },
 ];
 
-export default function HomePage() {
+export default async function HomePage() {
+  // APIトークンがあれば最新の投稿、なければ instagram-manual.ts の写真（既存と同じ仕組み）
+  const igPosts = await fetchInstagramPosts(6);
+  const igItems =
+    igPosts.length > 0
+      ? igPosts.map((p) => ({
+          src: p.media_type === "VIDEO" ? (p.thumbnail_url ?? "") : p.media_url,
+          href: p.permalink,
+          external: true,
+        }))
+      : manualInstagramPhotos.map((m) => ({ src: m.photo, href: m.link ?? INSTAGRAM_URL, external: false }));
+
   return (
     <div className="bg-paper text-ink">
       {/* ② ヒーロー */}
@@ -237,7 +252,56 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ⑦ 見学会・相談予約 */}
+      {/* Instagram（12/1 石山さんの指示で残す） */}
+      {igItems.length > 0 && (
+        <section id="instagram" className="stitch-section pt-0 md:pt-0 min-[1100px]:pt-0">
+          <div className="stitch-container">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-8">
+              <div>
+                <p className="caption-en mb-4">Instagram</p>
+                <h2 className="font-serif text-ink text-xl tracking-[0.04em]">現場と暮らしの記録</h2>
+              </div>
+              <a
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="self-start sm:self-auto inline-flex items-center gap-2 min-h-[44px] text-sm text-ink tracking-[0.06em] border-b border-ink"
+              >
+                @ishiyama_kensetsu をフォロー <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <ul className="grid grid-cols-2 sm:grid-cols-3 gap-3 md:gap-5">
+              {igItems.slice(0, 6).map((item, i) => (
+                <li key={item.href + i}>
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Instagramの投稿 ${i + 1}（新しいタブで開く）`}
+                    className="group block relative aspect-square overflow-hidden bg-paper-tag focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                  >
+                    {item.external ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={item.src} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
+                    ) : (
+                      <Image
+                        src={item.src}
+                        alt=""
+                        fill
+                        sizes="(max-width: 640px) 50vw, 33vw"
+                        quality={70}
+                        className="object-cover transition-transform duration-[450ms] [@media(hover:hover)]:group-hover:scale-[1.04]"
+                      />
+                    )}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
+      {/* ⑦ 見学会・相談予約（events.ts に受付中のイベントを足すと、ここに自動で出る） */}
       <section id="reserve" className="stitch-section bg-paper-subtle">
         <div className="stitch-container grid grid-cols-1 min-[1100px]:grid-cols-12 gap-12 min-[1100px]:gap-16">
           <div className="min-[1100px]:col-span-5">
