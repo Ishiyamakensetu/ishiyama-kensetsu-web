@@ -1,7 +1,24 @@
-@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;700&family=Cormorant+Garamond:wght@500&display=swap");
 @import "tailwindcss";
 
 @theme {
+  /* ── Stitch案（2026-12）の色。生成り＋墨色 ── */
+  --color-paper: #FBF9F4;
+  --color-paper-surface: #FFFFFF;
+  --color-paper-subtle: #F5F3EE;
+  --color-paper-tag: #EBE8DF;
+  --color-line: #E5E0D5;
+  --color-ink: #1E2224;
+  --color-ink-secondary: #5B6165;
+  --color-ink-muted: #6E757A; /* 指定 #8A9196 は生成り地で文字のコントラストが不足するため濃くした */
+  --color-sumi: #121416;
+  --color-sumi-surface: #1B1E22;
+  --color-on-sumi: #FBF9F4;
+  --color-on-sumi-secondary: #A0A6AC;
+  --color-wood-accent: #C29558;
+  --color-wood-text: #8A6230; /* 木肌色を小さな文字に使うときの濃い版 */
+  --font-caption: "Cormorant Garamond", "Noto Serif JP", serif;
+
   --color-primary: #2C2418;
   --color-primary-light: #4A3828;
   --color-wood: #7B5230;
@@ -59,6 +76,56 @@ h1, h2, h3, h4, h5, h6 {
   height: 2px;
   background: var(--color-accent);
   margin: 1rem 0 1.5rem;
+}
+
+/* ── Stitch案の共通部品（components 層に置き、色などは utility で上書きできるようにする） ── */
+@layer components {
+.caption-en {
+  font-family: var(--font-caption);
+  font-size: 0.8rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-wood-text);
+}
+
+.stitch-section {
+  padding: 72px 20px;
+  scroll-margin-top: 80px;
+}
+@media (min-width: 768px) {
+  .stitch-section { padding: 104px 32px; }
+}
+@media (min-width: 1100px) {
+  .stitch-section { padding: 128px 56px; }
+}
+
+.stitch-container {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.stitch-heading {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.4rem);
+  line-height: 1.55;
+  letter-spacing: 0.04em;
+}
+
+.stitch-body {
+  font-size: 1rem;
+  line-height: 1.85;
+}
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 @keyframes fade-up {

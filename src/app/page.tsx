@@ -1,17 +1,11 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import Image from "next/image";
-import HeroSlider from "@/components/ui/HeroSlider";
-import { fetchInstagramPosts } from "@/lib/instagram";
 import FadeIn from "@/components/ui/FadeIn";
-import SlideIn from "@/components/ui/SlideIn";
-import TextReveal from "@/components/ui/TextReveal";
-import ScrollStory from "@/components/ui/ScrollStory";
-import ServicesMobile from "@/components/ui/ServicesMobile";
-import EventsBanner from "@/components/ui/EventsBanner";
+import WorksArchive, { type WorkCard } from "@/components/home/WorksArchive";
+import ContactForm from "@/components/contact/ContactForm";
 import { upcomingEvents } from "@/lib/events";
-import { manualInstagramPhotos } from "@/lib/instagram-manual";
-import { newsList } from "@/lib/news";
+import { publishedWorks, CATEGORY_LABEL } from "@/lib/works";
 
 export const metadata: Metadata = {
   title: "株式会社石山建設 | 家づくりで、物語をつくる",
@@ -19,336 +13,284 @@ export const metadata: Metadata = {
     "北海道網走市の工務店・株式会社石山建設。新築・フルリフォームから大工造作まで、お客様の暮らしに合わせた「物語のある家づくり」をご提案します。",
 };
 
+// 施工事例の所在地は市町村まで（町名・番地は出さない）
+function toArea(meta: string): string {
+  const place = meta.split("/")[0].trim();
+  const m = place.match(/^(.+?[市町村])/);
+  return m ? m[1] : place;
+}
 
-const strengths = [
+const workCards: WorkCard[] = publishedWorks.map((w) => ({
+  slug: w.slug,
+  category: w.category,
+  title: w.title,
+  area: toArea(w.meta),
+  label: CATEGORY_LABEL[w.category],
+  photo: w.mainPhoto,
+}));
+
+// 終了したイベント（タイトル先頭【終了】）は募集中に出さない
+const openEvents = upcomingEvents.filter((e) => !e.title.startsWith("【終了】"));
+
+const craftPoints = [
   {
-    number: "01",
-    title: "対話から生まれる\n理想の空間",
-    body: "お客様の「好き」や「暮らし方」を丁寧にヒアリング。ライフスタイルに合った家づくりを一緒に考えます。",
-    icon: (
-      <svg className="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M20.25 8.511c.884.284 1.5 1.128 1.5 2.097v4.286c0 1.136-.847 2.1-1.98 2.193-.34.027-.68.052-1.02.072v3.091l-3-3c-1.354 0-2.694-.055-4.02-.163a2.115 2.115 0 01-.825-.242m9.345-8.334a2.126 2.126 0 00-.476-.095 48.64 48.64 0 00-8.048 0c-1.131.094-1.976 1.057-1.976 2.192v4.286c0 .837.46 1.58 1.155 1.951m9.345-8.334V6.637c0-1.621-1.152-3.026-2.76-3.235A48.455 48.455 0 0011.25 3c-2.115 0-4.198.137-6.24.402-1.608.209-2.76 1.614-2.76 3.235v6.226c0 1.621 1.152 3.026 2.76 3.235.577.075 1.157.14 1.74.194V21l4.155-4.155" />
-      </svg>
-    ),
+    title: "暮らしに合わせた造作",
+    body: "キッチン・洗面台・収納まで、使う人の背丈や動き方に合わせて形を考えます。",
   },
   {
-    number: "02",
-    title: "職人によるオリジナル大工造作",
-    body: "キッチン・洗面台・収納棚まで、職人がミリ単位で作り上げる大工造作。世界にひとつだけの空間をお届けします。",
-    icon: (
-      <svg className="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085m-1.745 1.437L5.909 7.5H4.5L2.25 3.75l1.5-1.5L7.5 4.5v1.409l4.26 4.26m-1.745 1.437l1.745-1.437m6.615 8.206L15.75 15.75M4.867 19.125h.008v.008h-.008v-.008z" />
-      </svg>
-    ),
+    title: "素材の質感を生かす",
+    body: "木目や手ざわりなど、毎日ふれる部分の表情を大切にします。",
   },
   {
-    number: "03",
-    title: "網走の冬を知り尽くした\n確かな施工技術",
-    body: "北海道の厳しい寒さに対応した断熱・気密設計。現場写真で進捗を共有し、見えない部分まで誠実に施工します。",
-    icon: (
-      <svg className="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
-      </svg>
-    ),
+    title: "使い続けることを考える",
+    body: "暮らしが変わっても使いやすいよう、先のことまで一緒に考えます。",
   },
 ];
 
-const worksPreview = [
+const trustLinks = [
   {
-    slug: "shirokane-new-build",
-    tag: "新築",
-    title: "青空に映えるほたて漆喰の外壁と、\n回遊動線でつながるキッチンの家",
-    meta: "網走市 / 4LDK / 延床面積 130㎡",
-    desc: "青空に映えるほたて漆喰の外壁と象徴的なファザードがアイコンのお家。お料理上手な奥様のこだわりのキッチンと回遊動線が日々の家事ラクを実現させています。",
-    photo: "/images/works/shirokane-01-exterior.jpg",
+    en: "Our Story",
+    title: "私たちの想い",
+    body: "創業からの歩みと、家づくりで大切にしていること。",
+    href: "/concept",
   },
   {
-    slug: "winter-renovation",
-    tag: "フルリフォーム",
-    title: "抜け感のあるネイビー外観と\n業務用キッチンのある住まい",
-    meta: "網走市 / 築30年 / 延床面積 100㎡",
-    desc: "アウトドアがお好きなご夫婦。少し抜け感のあるネイビーの外観と、料理人の奥様こだわりの業務用キッチンが特徴的です。",
-    photo: "/images/works/winter-renovation-01-exterior.jpg",
+    en: "Works",
+    title: "施工事例",
+    body: "新築とフルリフォーム、これまでの実際の仕事。",
+    href: "/works",
   },
   {
-    slug: "custom-kitchen",
-    tag: "新築",
-    title: "オホーツク海と呼応する、\nサックスブルーの外壁とステンレスキッチンの家",
-    meta: "網走市 / 3LDK / 延床面積 110㎡",
-    desc: "目にも鮮やかなサックスブルーの漆喰がアイコンのお家。窓から覗くオホーツク海に染められたようにリンクしています。",
-    photo: "/images/works/custom-kitchen-01-exterior.jpg",
+    en: "Consultation",
+    title: "住まいの相談",
+    body: "土地や予算のことなど、決まっていない段階からご相談いただけます。",
+    href: "/contact",
+  },
+  {
+    en: "After Care",
+    title: "お引渡し後のご相談",
+    body: "お引渡し後の流れと、困ったときのご連絡先。",
+    href: "/process",
   },
 ];
 
-const INSTAGRAM_HANDLE = "ishiyama_kensetsu";
-
-export default async function HomePage() {
-  const igPosts = await fetchInstagramPosts(6);
+export default function HomePage() {
   return (
-    <>
-      {/* ── Hero（写真 or グラデーション背景）── */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-primary">
-        {/* 背景スライダー：public/images/hero-1.jpg 〜 hero-3.jpg を配置すると表示 */}
-        <HeroSlider />
-        {/* 暗めのオーバーレイ（写真の上に重ねてテキストを読みやすくする） */}
-        <div className="absolute inset-0 bg-gradient-to-b from-primary/40 via-primary/20 to-primary/45" />
+    <div className="bg-paper text-ink">
+      {/* ② ヒーロー */}
+      <section className="relative min-h-[80svh] md:min-h-[85svh] overflow-hidden bg-sumi">
+        <Image
+          src="/images/stitch/hero-dusk.jpg"
+          alt="夕暮れに灯りがともる、片流れ屋根の白い住まいの外観"
+          fill
+          priority
+          sizes="100vw"
+          quality={80}
+          className="object-cover object-[38%_center] md:object-[45%_center]"
+        />
+        {/* 文字の読みやすさに必要な部分だけ暗くする */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-black/25 md:bg-gradient-to-l md:from-black/45 md:via-transparent md:to-black/20" />
 
-        <div className="relative z-10 text-center px-4 max-w-4xl mx-auto pt-20">
-          <TextReveal text="Ishiyama Construction" className="section-label mb-6 text-accent block" delay={0.2} />
-          <h1 className="font-serif text-white text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight tracking-tight mb-6">
-            <TextReveal text="家づくりで、" delay={0.3} />
-            <br />
-            <TextReveal text="物語をつくる" className="text-accent" delay={0.5} />
-          </h1>
-          <p className="text-white/70 text-base sm:text-lg max-w-xl mx-auto mb-10 leading-loose font-sans text-center">
-            <TextReveal text="家づくりを通じて" as="span" delay={0.7} /><br />
-            <TextReveal text="お客様と一緒にたくさんの「物語」や「思い出」をつくる" as="span" delay={0.85} /><br />
-            <TextReveal text="網走市の工務店" as="span" delay={1.0} />
-          </p>
-
-          {/* 2つの入り口 */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-16 mt-6 sm:mt-0">
-            <Link
-              href="/works?type=new"
-              className="group flex-1 sm:flex-none bg-accent hover:bg-accent-light text-white px-4 sm:px-8 py-2 sm:py-5 font-medium tracking-wide transition-all duration-300 text-center"
-            >
-              <span className="text-[0.65rem] sm:text-xs font-sans text-white/70 block mb-0.5 sm:mb-1 tracking-widest uppercase">New Build</span>
-              <span className="font-serif text-sm sm:text-lg">【新築】 ゼロから紡ぐ、<br />新しい物語</span>
-            </Link>
-            <Link
-              href="/works?type=renovation"
-              className="group flex-1 sm:flex-none border border-white/40 hover:border-accent hover:bg-white/5 text-white hover:text-accent px-4 sm:px-8 py-2 sm:py-5 font-medium tracking-wide transition-all duration-300 text-center"
-            >
-              <span className="text-[0.65rem] sm:text-xs font-sans text-white/50 block mb-0.5 sm:mb-1 tracking-widest uppercase">Full Renovation</span>
-              <span className="font-serif text-sm sm:text-lg">【フルリフォーム】 受け継いだ住まいに、<br />次の物語を</span>
-            </Link>
+        <div className="relative z-10 min-h-[80svh] md:min-h-[85svh] max-w-[1320px] mx-auto px-5 md:px-8 min-[1100px]:px-14 flex flex-col justify-end md:justify-center pb-10 md:pb-0 pt-24">
+          <div className="md:absolute md:right-14 md:top-28 min-[1100px]:right-20 md:flex md:flex-row-reverse md:gap-8 md:items-start">
+            <h1 className="font-serif text-white font-medium tracking-[0.12em] leading-[1.6] text-[1.75rem] sm:text-4xl md:[writing-mode:vertical-rl] md:text-[2.6rem] min-[1100px]:text-5xl md:leading-[1.9]">
+              家づくりで、<br />物語をつくる。
+            </h1>
+            <p className="mt-4 md:mt-0 text-white/85 text-sm sm:text-base md:text-sm tracking-[0.12em] md:tracking-[0.08em] md:[writing-mode:vertical-rl] md:pt-12 leading-loose">
+              網走・オホーツクの暮らしに、<br className="md:hidden" />住まいをつくる。
+            </p>
           </div>
 
-          <div className="flex flex-col items-center gap-2 text-white/30">
-            <span className="text-[0.6rem] tracking-[0.3em] uppercase font-sans">Scroll</span>
-            <div className="w-px h-10 bg-gradient-to-b from-accent/70 to-transparent scroll-line" />
+          {/* 右下の控えめな導線 */}
+          <div className="mt-8 md:mt-0 md:absolute md:right-14 md:bottom-12 min-[1100px]:right-20 md:w-[300px] bg-white/12 backdrop-blur-md border border-white/25 p-5 text-white">
+            <p className="caption-en text-white/75 mb-3">Ishiyama Construction</p>
+            <div className="flex flex-col gap-2">
+              <Link href="/contact" className="flex items-center justify-between min-h-[44px] border-b border-white/30 text-sm tracking-[0.06em] hover:text-white/80">
+                住まいのご相談 <span aria-hidden="true">→</span>
+              </Link>
+              <Link href="/works" className="flex items-center justify-between min-h-[44px] text-sm tracking-[0.06em] hover:text-white/80">
+                施工事例を見る <span aria-hidden="true">→</span>
+              </Link>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* ── 見学会バナー（イベント・ブログページ src/lib/events.ts と連動）── */}
-      <EventsBanner events={upcomingEvents} />
-
-      {/* ── Works Preview ── */}
-      <section className="py-32 px-4 bg-beige">
-        <div className="max-w-6xl mx-auto">
-          <FadeIn className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
-            <div>
-              <p className="section-label mb-3">Works</p>
-              <h2 className="font-serif text-3xl sm:text-4xl text-primary font-bold">物語がつづく家</h2>
-              <div className="divider" />
-              <p className="text-muted text-sm max-w-md">
-                ひとつひとつの家に、家族の想いと職人の技が宿っています。
-              </p>
+      {/* ③ 職人思想 */}
+      <section id="craft" className="stitch-section">
+        <div className="stitch-container grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-center">
+          <FadeIn>
+            <div className="relative aspect-[4/3] md:aspect-[5/6] overflow-hidden bg-paper-tag">
+              <Image
+                src="/images/stitch/craft-cabinet.jpg"
+                alt="木目を生かした造作の収納家具"
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
+                quality={75}
+                className="object-cover"
+              />
             </div>
-            <Link
-              href="/works"
-              className="text-accent hover:text-accent-light text-sm font-medium tracking-wide transition-colors flex items-center gap-1 shrink-0"
-            >
-              施工事例をすべて見る →
+          </FadeIn>
+          <FadeIn delay={0.1}>
+            <p className="caption-en mb-5">Craftsman Philosophy</p>
+            <h2 className="stitch-heading text-ink">素材を愛でる、<br />暮らしをつくる。</h2>
+            <p className="stitch-body text-ink-secondary mt-6">
+              木の表情や手に触れる質感まで。住まいの細部を、一つひとつ考えます。
+            </p>
+            <ul className="mt-10 border-t border-line">
+              {craftPoints.map((p, i) => (
+                <li key={p.title} className="py-6 border-b border-line flex gap-5">
+                  <span className="font-caption text-wood-text text-sm pt-1" aria-hidden="true">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <div>
+                    <h3 className="font-serif text-ink text-lg tracking-[0.04em]">{p.title}</h3>
+                    <p className="text-ink-secondary text-[0.95rem] leading-relaxed mt-2">{p.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <Link href="/furniture" className="inline-flex items-center gap-2 mt-8 min-h-[44px] text-sm text-ink tracking-[0.06em] border-b border-ink">
+              大工造作を見る <span aria-hidden="true">→</span>
             </Link>
           </FadeIn>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {worksPreview.map((work, i) => (
-              <SlideIn
-                key={work.slug}
-                direction={i === 0 ? "left" : i === 1 ? "up" : "right"}
-                delay={i * 0.1}
-              >
-              <Link
-                href={`/works/${work.slug}`}
-                className="group bg-white hover:shadow-xl transition-all duration-300 overflow-hidden block"
-              >
-                <div className="aspect-[4/3] bg-beige-dark relative overflow-hidden">
-                  {work.photo ? (
-                    <Image
-                      src={work.photo}
-                      alt={work.title}
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 33vw"
-                      quality={70}
-                      className="object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                  ) : (
-                    <>
-                      <div className="absolute inset-0 bg-gradient-to-br from-wood/20 to-primary/30 group-hover:opacity-80 transition-all duration-500" />
-                      <div className="absolute inset-0 flex items-center justify-center">
-                        <svg className="w-16 h-16 text-wood/15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="0.75">
-                          <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
-                          <polyline points="9 22 9 12 15 12 15 22" />
-                        </svg>
-                      </div>
-                    </>
-                  )}
-                  <span className="absolute top-4 left-4 bg-accent text-white text-xs px-3 py-1 tracking-wide font-sans">
-                    {work.tag}
-                  </span>
-                </div>
-                <div className="p-6">
-                  <p className="text-muted text-xs mb-2 font-sans">{work.meta}</p>
-                  <h3 className="font-serif text-primary text-base font-bold leading-snug mb-3 group-hover:text-accent transition-colors whitespace-pre-line">
-                    {work.title}
-                  </h3>
-                  <p className="text-muted text-xs leading-relaxed line-clamp-3">{work.desc}</p>
-                  <div className="mt-4 text-accent text-xs font-medium group-hover:translate-x-1 transition-transform inline-flex">
-                    物語を読む →
-                  </div>
-                </div>
-              </Link>
-              </SlideIn>
-            ))}
-          </div>
         </div>
       </section>
 
-      {/* ── Services（スクロールストーリー）── */}
-      <ScrollStory />
-      <ServicesMobile />
+      {/* ④ 施工事例 */}
+      <section id="works" className="stitch-section bg-paper-subtle">
+        <div className="stitch-container">
+          <FadeIn className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
+            <div>
+              <p className="caption-en mb-4">Architectural Archive</p>
+              <h2 className="stitch-heading text-ink">施工事例</h2>
+            </div>
+            <Link href="/works" className="self-start sm:self-auto inline-flex items-center gap-2 min-h-[44px] text-sm text-ink tracking-[0.06em] border-b border-ink">
+              すべての事例を見る <span aria-hidden="true">→</span>
+            </Link>
+          </FadeIn>
+          <WorksArchive items={workCards} />
+        </div>
+      </section>
 
-      {/* ── Instagram ── */}
-      <section className="py-20 px-4 bg-beige">
-        <div className="max-w-7xl mx-auto">
-          {/* ヘッダー */}
-          <FadeIn className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
-            <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
-                style={{ background: "radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%)" }}>
-                <svg className="w-4.5 h-4.5 text-white w-[18px] h-[18px]" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
-                </svg>
+      {/* ⑤ 墨色セクション（温熱の数値は根拠確認まで載せない） */}
+      <section id="warmth" className="stitch-section bg-sumi text-on-sumi">
+        <div className="stitch-container grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-16 items-center">
+          <FadeIn className="md:col-span-7">
+            <div className="relative aspect-[4/3] overflow-hidden bg-sumi-surface">
+              <Image
+                src="/images/stitch/interior-ldk.jpg"
+                alt="ペンダント照明と木の梁がある、明るいリビングダイニング"
+                fill
+                sizes="(max-width: 768px) 100vw, 58vw"
+                quality={75}
+                className="object-cover"
+              />
+            </div>
+          </FadeIn>
+          <FadeIn delay={0.1} className="md:col-span-5">
+            <p className="caption-en text-wood-accent mb-5">Warmth &amp; Comfort</p>
+            <h2 className="stitch-heading">北国の暮らしに、<br />あたたかな居場所を。</h2>
+            <div className="mt-10 space-y-8">
+              <div>
+                <h3 className="font-serif text-lg tracking-[0.04em]">灯りがつくる、くつろぎの時間</h3>
+                <p className="text-on-sumi-secondary leading-relaxed mt-3 text-[0.95rem]">
+                  日が短い季節こそ、家で過ごす時間が長くなります。光の入り方や灯りの位置まで、暮らし方に合わせて考えます。
+                </p>
               </div>
               <div>
-                <p className="text-primary font-semibold text-base font-sans leading-tight">北の匠　石山建設</p>
+                <h3 className="font-serif text-lg tracking-[0.04em]">寒い季節の住まいを考える</h3>
+                <p className="text-on-sumi-secondary leading-relaxed mt-3 text-[0.95rem]">
+                  網走の冬を知る地元の工務店として、新築でもフルリフォームでも、寒さへの備えを一緒に考えます。
+                </p>
               </div>
             </div>
-            <a
-              href={`https://www.instagram.com/${INSTAGRAM_HANDLE}/`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="self-start sm:self-auto inline-flex items-center gap-2 text-sm font-sans font-medium text-accent hover:text-white border border-accent hover:bg-accent px-5 py-2 transition-all duration-200 tracking-wide"
-            >
-              <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
-              </svg>
-              フォローする
-            </a>
-          </FadeIn>
-
-          {/* 写真グリッド（6枚）*/}
-          <FadeIn delay={0.1}>
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-            {igPosts.length > 0
-              ? igPosts.map((post) => {
-                  const imgSrc =
-                    post.media_type === "VIDEO"
-                      ? (post.thumbnail_url ?? "")
-                      : post.media_url;
-                  return (
-                    <a
-                      key={post.id}
-                      href={post.permalink}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group aspect-square bg-beige-dark relative overflow-hidden block"
-                    >
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={imgSrc}
-                        alt={post.caption?.slice(0, 40) ?? "Instagram投稿"}
-                        className="absolute inset-0 w-full h-full object-cover"
-                      />
-                      <div className="absolute inset-0 bg-primary/0 group-hover:bg-primary/30 transition-all duration-200" />
-                    </a>
-                  );
-                })
-              : /* トークン未設定時：手動設定した写真があれば表示、なければアイコンのプレースホルダー */
-                manualInstagramPhotos.length > 0
-                ? manualInstagramPhotos.map((item, i) => (
-                    <a
-                      key={i}
-                      href={item.link ?? `https://www.instagram.com/${INSTAGRAM_HANDLE}/`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group aspect-square bg-beige-dark relative overflow-hidden block"
-                    >
-                      <Image
-                        src={item.photo}
-                        alt="Instagram投稿"
-                        fill
-                        sizes="(max-width: 640px) 33vw, 16vw"
-                        quality={70}
-                        className="object-cover group-hover:scale-105 transition-transform duration-500"
-                      />
-                      <div className="absolute inset-0 bg-primary/0 group-hover:bg-primary/30 transition-all duration-200" />
-                    </a>
-                  ))
-                : Array.from({ length: 6 }).map((_, i) => (
-                  <a
-                    key={i}
-                    href={`https://www.instagram.com/${INSTAGRAM_HANDLE}/`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group aspect-square bg-beige-dark relative overflow-hidden block"
-                  >
-                    <div className="absolute inset-0 bg-gradient-to-br from-wood/20 to-primary/40 flex items-center justify-center">
-                      <svg className="w-6 h-6 text-white/20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1">
-                        <rect x="3" y="3" width="18" height="18" rx="2" />
-                        <circle cx="8.5" cy="8.5" r="1.5" />
-                        <polyline points="21 15 16 10 5 21" />
-                      </svg>
-                    </div>
-                    <div className="absolute inset-0 bg-primary/0 group-hover:bg-primary/20 transition-all duration-200" />
-                  </a>
-                ))}
-          </div>
-          </FadeIn>
-        </div>
-      </section>
-
-      {/* ── News ── */}
-      <section className="py-28 px-4 bg-beige">
-        <div className="max-w-4xl mx-auto">
-          <FadeIn className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
-            <div>
-              <p className="section-label mb-2">News</p>
-              <h2 className="font-serif text-2xl text-primary font-bold">新着情報</h2>
-            </div>
-            <Link
-              href="/events"
-              className="text-accent hover:text-accent-light text-sm font-medium tracking-wide transition-colors"
-            >
-              一覧を見る →
+            <Link href="/process" className="inline-flex items-center gap-2 mt-10 min-h-[44px] text-sm tracking-[0.06em] border-b border-on-sumi/60">
+              家づくりの進め方を見る <span aria-hidden="true">→</span>
             </Link>
           </FadeIn>
-          <FadeIn delay={0.08}>
-          <div className="space-y-0">
-            {newsList.map((news) => (
-              <Link
-                key={news.slug}
-                href={`/news/${news.slug}`}
-                className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 py-4 border-b border-border last:border-0 group"
-              >
-                <span className="text-muted text-xs font-sans shrink-0">{news.date}</span>
-                <span className={`text-[0.68rem] px-2 py-0.5 font-medium tracking-wide shrink-0 ${
-                  news.tag === "見学会" ? "bg-accent text-white" : "bg-accent-pale text-accent"
-                }`}>
-                  {news.tag}
-                </span>
-                <span className="text-primary text-sm group-hover:text-accent transition-colors">
-                  {news.title}
-                </span>
-              </Link>
-            ))}
-          </div>
-          </FadeIn>
         </div>
       </section>
 
-    </>
+      {/* ⑥ 信頼を伝える4つの入口 */}
+      <section id="trust" className="stitch-section">
+        <div className="stitch-container">
+          <FadeIn className="mb-12">
+            <p className="caption-en mb-4">About Us</p>
+            <h2 className="stitch-heading text-ink">石山建設を、知っていただくために。</h2>
+          </FadeIn>
+          <ul className="grid grid-cols-1 sm:grid-cols-2 min-[1100px]:grid-cols-4 border-t border-line">
+            {trustLinks.map((t) => (
+              <li key={t.href + t.title} className="border-b border-line sm:odd:border-r min-[1100px]:border-r min-[1100px]:last:border-r-0">
+                <Link
+                  href={t.href}
+                  className="group flex flex-col h-full p-6 md:p-8 hover:bg-paper-subtle transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ink"
+                >
+                  <span className="caption-en">{t.en}</span>
+                  <span className="mt-4 font-serif text-ink text-xl tracking-[0.04em]">{t.title}</span>
+                  <span className="mt-3 text-ink-secondary text-sm leading-relaxed flex-1">{t.body}</span>
+                  <span className="mt-6 text-ink text-sm" aria-hidden="true">→</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ⑦ 見学会・相談予約 */}
+      <section id="reserve" className="stitch-section bg-paper-subtle">
+        <div className="stitch-container grid grid-cols-1 min-[1100px]:grid-cols-12 gap-12 min-[1100px]:gap-16">
+          <div className="min-[1100px]:col-span-5">
+            <p className="caption-en mb-4">Open House &amp; Consultation</p>
+            <h2 className="stitch-heading text-ink">見学会・ご相談</h2>
+
+            <div className="mt-10">
+              <h3 className="font-serif text-ink text-lg tracking-[0.04em]">見学会のご案内</h3>
+              {openEvents.length > 0 ? (
+                <ul className="mt-4 space-y-4">
+                  {openEvents.map((e) => (
+                    <li key={e.slug} className="bg-paper-surface border border-line p-5">
+                      <p className="text-xs text-ink-muted tracking-[0.06em]">{e.type}</p>
+                      <p className="font-serif text-ink mt-1">{e.title}</p>
+                      <p className="text-sm text-ink-secondary mt-2">{e.date}</p>
+                      <Link href={`/events/${e.slug}`} className="inline-flex items-center gap-2 mt-3 min-h-[44px] text-sm text-ink border-b border-ink">
+                        詳細・予約 <span aria-hidden="true">→</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="mt-4 text-ink-secondary leading-relaxed text-[0.95rem]">
+                  現在、受付中の見学会はありません。日程が決まりましたら、見学会・ブログのページでお知らせします。
+                </p>
+              )}
+              <Link href="/events" className="inline-flex items-center gap-2 mt-4 min-h-[44px] text-sm text-ink border-b border-ink">
+                見学会・ブログを見る <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+
+            <div className="mt-12">
+              <h3 className="font-serif text-ink text-lg tracking-[0.04em]">住まいのご相談</h3>
+              <p className="mt-4 text-ink-secondary leading-relaxed text-[0.95rem]">
+                新築・フルリフォーム・大工造作のご相談を受け付けています。右のフォームのほか、お電話でもどうぞ。
+              </p>
+              <p className="mt-4">
+                <a href="tel:0152-44-2832" className="font-serif text-ink text-2xl tracking-[0.06em]">0152-44-2832</a>
+              </p>
+              <p className="text-xs text-ink-muted mt-1">平日 9:00〜17:30</p>
+            </div>
+          </div>
+
+          {/* 既存の問い合わせフォーム（送信先・必須項目は既存のまま） */}
+          <div className="min-[1100px]:col-span-7 bg-paper-surface border border-line p-6 md:p-10">
+            <h3 className="font-serif text-ink text-lg tracking-[0.04em] mb-2">相談・見学会のお申し込み</h3>
+            <p className="text-sm text-ink-secondary mb-8 leading-relaxed">
+              お申し込みのあと、担当者から日時などをご連絡します。送信だけでは予約は確定しません。
+            </p>
+            <ContactForm />
+          </div>
+        </div>
+      </section>
+    </div>
   );
 }
