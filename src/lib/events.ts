@@ -16,6 +16,8 @@ export type EventItem = {
   lead?: string;
   mainPhoto?: string;
   mainPhotoAlt?: string;
+  /** SNSで共有されたときの画像（1200×630） */
+  ogImage?: string;
   /** 詳細ギャラリー。src・alt・説明。縦写真は portrait: true */
   gallery?: { src: string; alt: string; caption?: string; portrait?: boolean }[];
   photos?: string[];
@@ -37,9 +39,16 @@ export const upcomingEvents: EventItem[] = [
     capacity: "", // 定員・受付方式は未確定（確定資料が見つかるまで出さない）
     desc: "梁のある吹き抜け、薪ストーブのあるリビング、猫が歩く高い場所。網走市向陽ヶ丘で、暮らしの工夫を感じられる新築住宅をご覧いただけます。",
     tags: ["新築完成見学会", "網走市", "薪ストーブ", "吹き抜け", "猫と暮らす家"],
-    // 会場写真5枚は受け取り後に public/images/events/ へ配置して設定する
-    // mainPhoto: "/images/events/koyogaoka-living-main.webp",
-    gallery: [],
+    // 会場写真（12/1 石山さん提供）。人物が写る写真は掲載の了承を確認するまで使わない
+    mainPhoto: "/images/events/koyogaoka-living-main.webp",
+    mainPhotoAlt: "梁のある吹き抜けと薪ストーブ、ダイニングがつながる室内",
+    ogImage: "/images/events/koyogaoka-og.jpg",
+    gallery: [
+      { src: "/images/events/koyogaoka-atrium-stairs.webp", alt: "梁と階段が見える吹き抜けのリビング", caption: "吹き抜けと階段がつながる空間。", portrait: true },
+      { src: "/images/events/koyogaoka-stove.webp", alt: "タイル張りの炉台に置かれた薪ストーブ", caption: "薪ストーブのあるリビング。" },
+      { src: "/images/events/koyogaoka-cat-beam.webp", alt: "吹き抜けの梁の上にいる猫", caption: "高い場所も、猫の居場所に。" },
+      { src: "/images/events/koyogaoka-cat-walk.webp", alt: "吹き抜けの高い場所を歩く猫", caption: "高い場所も、猫の居場所に。", portrait: true },
+    ],
     body: "薪ストーブと、猫と暮らす吹き抜けの家。\n\n網走市向陽ヶ丘で、新築住宅の完成見学会を開催します。\n\n梁が見える吹き抜けと、薪ストーブのあるリビング。ダイニングからつながる空間や、高い場所を歩く猫の姿に、この家の暮らしが感じられます。\n\n写真だけでは伝わりにくい広がりや素材の質感を、実際の住まいでご覧ください。\n\n開催日：2026年12月5日（土）・6日（日）\n時間：各日10:00〜17:00\n会場：網走市向陽ヶ丘2丁目\n\nご来場については、下の案内をご確認ください。",
     eventDates: ["2026-12-05", "2026-12-06"],
   },

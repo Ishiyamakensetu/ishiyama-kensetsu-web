@@ -27,9 +27,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return {
       title: event.title,
       description: event.desc,
-      openGraph: event.mainPhoto
-        ? { title: event.title, description: event.desc, images: [event.mainPhoto] }
-        : undefined,
+      openGraph:
+        event.ogImage || event.mainPhoto
+          ? { title: event.title, description: event.desc, images: [(event.ogImage ?? event.mainPhoto)!] }
+          : undefined,
     };
   return { title: "見学会・相談会" };
 }
