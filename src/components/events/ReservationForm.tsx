@@ -250,11 +250,22 @@ export default function ReservationForm({ eventTitle }: { eventTitle?: string } 
         </label>
       </div>
 
-      {/* 送信ボタン */}
+      <div className="mt-6">
+      {/* 送信に失敗したとき（通信・受付側の不具合など）に必ず知らせる */}
+        {state.errors && !state.submitting && (
+          <p role="alert" className="text-sm text-red-700 bg-red-50 border border-red-200 px-4 py-3 leading-relaxed">
+            送信できませんでした。お手数ですが、少し時間をおいてもう一度お試しいただくか、フリーダイヤル
+            <a href="tel:0800-222-1480" className="underline mx-1">0800-222-1480</a>
+            （平日 9:00〜17:30）へご連絡ください。
+          </p>
+        )}
+      </div>
+
+      {/* 送信ボタン（同意のチェックが無いときは、ブラウザが「チェックしてください」と案内する） */}
       <div className="mt-8 text-center">
         <button
           type="submit"
-          disabled={state.submitting || !privacy}
+          disabled={state.submitting}
           className="inline-flex items-center gap-2 bg-accent text-white font-sans font-bold text-sm tracking-widest px-12 py-4 hover:bg-accent/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {state.submitting ? "送信中..." : "予約を申し込む"}

@@ -139,6 +139,15 @@ export default function ContactForm() {
         </label>
       </div>
 
+      {/* 送信に失敗したとき（通信・受付側の不具合など）に必ず知らせる */}
+      {state.errors && !state.submitting && (
+        <p role="alert" className="text-sm text-red-700 bg-red-50 border border-red-200 px-4 py-3 leading-relaxed">
+          送信できませんでした。お手数ですが、少し時間をおいてもう一度お試しいただくか、フリーダイヤル
+          <a href="tel:0800-222-1480" className="underline mx-1">0800-222-1480</a>
+          （平日 9:00〜17:30）へご連絡ください。
+        </p>
+      )}
+
       <button
         type="submit"
         disabled={state.submitting}

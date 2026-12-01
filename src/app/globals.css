@@ -119,6 +119,11 @@ h1, h2, h3, h4, h5, h6 {
 
 }
 
+/* 入力漏れの案内で入力欄へ移動したとき、固定ヘッダーに隠れないようにする */
+input, select, textarea {
+  scroll-margin-top: 110px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {
