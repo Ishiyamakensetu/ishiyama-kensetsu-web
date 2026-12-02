@@ -124,6 +124,13 @@ input, select, textarea {
   scroll-margin-top: 110px;
 }
 
+/* iPhone は文字が16px未満の入力欄を押すと画面を拡大するので、スマホでは16pxにする */
+@media (max-width: 767px) {
+  input, select, textarea {
+    font-size: 16px !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {

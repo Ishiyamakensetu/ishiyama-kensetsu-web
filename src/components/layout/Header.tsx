@@ -62,6 +62,7 @@ export default function Header() {
   const barColor = onHero ? "bg-white" : "bg-ink";
 
   return (
+    <>
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 pt-[env(safe-area-inset-top)] ${headerBg}`}
     >
@@ -124,13 +125,14 @@ export default function Header() {
           </div>
         </div>
       </div>
+    </header>
 
-      {/* スマホメニュー */}
+      {/* スマホメニュー：header の外に置く（header の backdrop-filter の中だと fixed の高さが 0 になり、開いても見えなくなるため） */}
       <div
         id="mobile-menu"
         ref={menuRef}
         hidden={!isMenuOpen}
-        className="min-[1100px]:hidden fixed inset-x-0 bottom-0 top-16 bg-paper z-40 overflow-y-auto pb-[env(safe-area-inset-bottom)]"
+        className="min-[1100px]:hidden fixed inset-x-0 bottom-0 top-[calc(4rem+env(safe-area-inset-top))] bg-paper z-40 overflow-y-auto pb-[env(safe-area-inset-bottom)]"
       >
         <nav aria-label="メインメニュー（スマホ）" className="flex flex-col px-5 py-6">
           {navLinks.map((link) => (
@@ -155,6 +157,6 @@ export default function Header() {
           </a>
         </nav>
       </div>
-    </header>
+    </>
   );
 }
