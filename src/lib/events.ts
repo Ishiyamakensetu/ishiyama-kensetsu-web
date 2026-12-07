@@ -23,6 +23,8 @@ export type EventItem = {
   photos?: string[];
   /** 外部の予約フォーム（Googleフォームなど）。あれば、HPの予約フォームの代わりにこちらへ案内する */
   reservationUrl?: string;
+  /** 終了後、予約案内の代わりに表示する文章 */
+  closedMessage?: string;
   body?: string;
   eventDates?: string[]; // カレンダー表示用 ISO形式 "2026-07-04"
 };
@@ -33,15 +35,14 @@ export const upcomingEvents: EventItem[] = [
     slug: "koyogaoka-open-house-2026",
     type: "見学会",
     label: "新築完成見学会",
-    title: "新築完成見学会｜網走市向陽ヶ丘",
+    title: "【終了】新築完成見学会｜網走市向陽ヶ丘",
     lead: "薪ストーブと、猫と暮らす吹き抜けの家。",
     date: "2026年12月5日（土）・6日（日）",
     time: "各日10:00〜17:00",
     place: "網走市向陽ヶ丘2丁目",
     capacity: "", // 定員・受付方式は未確定（確定資料が見つかるまで出さない）
-    // Instagramと同じGoogleフォームで受け付ける（12/2 石山さんの指示。申し込みを1か所に集める）
-    reservationUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfpK6fdgwdkRKx4jAS-NtM4Vw3-43nFpEvv5DqoOXSKrrcPNQ/viewform",
-    desc: "梁のある吹き抜け、薪ストーブのあるリビング、猫が歩く高い場所。網走市向陽ヶ丘で、暮らしの工夫を感じられる新築住宅をご覧いただけます。",
+    closedMessage: "ご来場ありがとうございました。新築・リフォームのご相談は、お問い合わせから承ります。",
+    desc: "梁のある吹き抜け、薪ストーブのあるリビング、猫が歩く高い場所。網走市向陽ヶ丘で開催した新築完成見学会の記録です。",
     tags: ["新築完成見学会", "網走市", "薪ストーブ", "吹き抜け", "猫と暮らす家"],
     // 会場写真（12/1 石山さん提供）。人物が写る写真は掲載の了承を確認するまで使わない
     mainPhoto: "/images/events/koyogaoka-living-main.webp",
@@ -53,7 +54,7 @@ export const upcomingEvents: EventItem[] = [
       { src: "/images/events/koyogaoka-cat-beam.webp", alt: "吹き抜けの梁の上にいる猫", caption: "高い場所も、猫の居場所に。" },
       { src: "/images/events/koyogaoka-cat-walk.webp", alt: "吹き抜けの高い場所を歩く猫", caption: "高い場所も、猫の居場所に。", portrait: true },
     ],
-    body: "薪ストーブと、猫と暮らす吹き抜けの家。\n\n網走市向陽ヶ丘で、新築住宅の完成見学会を開催します。\n\n梁が見える吹き抜けと、薪ストーブのあるリビング。ダイニングからつながる空間や、高い場所を歩く猫の姿に、この家の暮らしが感じられます。\n\n写真だけでは伝わりにくい広がりや素材の質感を、実際の住まいでご覧ください。\n\n開催日：2026年12月5日（土）・6日（日）\n時間：各日10:00〜17:00\n会場：網走市向陽ヶ丘2丁目\n\nご来場については、下の案内をご確認ください。",
+    body: "薪ストーブと、猫と暮らす吹き抜けの家。\n\n網走市向陽ヶ丘で、新築住宅の完成見学会を開催しました。\n\n梁が見える吹き抜けと、薪ストーブのあるリビング。ダイニングからつながる空間や、高い場所を歩く猫の姿に、この家の暮らしが感じられます。\n\n吹き抜けの広がりや素材の質感を、下の写真でご覧ください。\n\n開催日：2026年12月5日（土）・6日（日）\n時間：各日10:00〜17:00\n会場：網走市向陽ヶ丘2丁目",
     eventDates: ["2026-12-05", "2026-12-06"],
   },
   {
