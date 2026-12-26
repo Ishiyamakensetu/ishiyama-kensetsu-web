@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/events`, priority: 0.8 },
     { url: `${BASE_URL}/company`, priority: 0.7 },
     { url: `${BASE_URL}/contact`, priority: 0.7 },
+    { url: `${BASE_URL}/property/koshimizu-minami`, priority: 0.7 },
   ].map((page) => ({
     ...page,
     lastModified: new Date(),

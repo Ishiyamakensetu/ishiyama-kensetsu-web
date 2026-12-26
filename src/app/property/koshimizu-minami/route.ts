@@ -3,7 +3,8 @@ import path from "node:path";
 
 // BK-0023「小清水町南町の家」のLP（承認済み v28）。
 // 公式HPの共通ヘッダー・フッターを付けず、lp.html をそのまま1ページとして返す。
-// 社内確認中：公開の承認が出るまで noindex のまま。サイトマップ・メニューにも載せない。
+// 2026-12-26 公開（社長承認）。サイトマップには載せる。トップ・メニューからのリンクは付けていない。
+// 取引条件の有効期限は掲載日から3か月。更新・終了のときは lp.html の掲載日も見直す。
 export const dynamic = "force-static";
 
 export async function GET() {
@@ -14,7 +15,6 @@ export async function GET() {
   return new Response(html, {
     headers: {
       "Content-Type": "text/html; charset=utf-8",
-      "X-Robots-Tag": "noindex, nofollow, noarchive",
     },
   });
 }
