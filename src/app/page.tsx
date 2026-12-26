@@ -137,6 +137,43 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* 販売中の住まい：BK-0023 小清水町南町の家（12/26 石山さんの指示）。
+          文言は承認済みLPのもの。価格は税・契約条件と一緒に見せるため、ここには書かずLPで見てもらう。
+          LPの掲載を終えるときは、このセクションも外す */}
+      <section id="property" aria-labelledby="property-heading" className="bg-paper-subtle px-5 py-12 md:px-8 md:py-16 min-[1100px]:px-14">
+        {/* LPは独立したHTML（route.ts）なので、Link ではなく通常のリンクで開く */}
+        <a
+          href="/property/koshimizu-minami"
+          className="group stitch-container grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-12 items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+        >
+          <div className="md:col-span-6">
+            <div className="relative aspect-[3/2] overflow-hidden bg-paper-tag">
+              <Image
+                src="/property/koshimizu-minami/assets/exterior.jpg"
+                alt="道路から見た黒い外壁と生け垣のある住まいの改修イメージ"
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
+                quality={75}
+                className="object-cover object-[50%_53%]"
+              />
+            </div>
+            <p className="text-xs text-ink-muted mt-2 text-right">減築リフォーム後のイメージ</p>
+          </div>
+          <div className="md:col-span-6">
+            <p className="caption-en mb-4">Property</p>
+            <p className="text-sm text-wood-text tracking-[0.04em]">小清水町南町の家　／　減築リフォーム</p>
+            <h2 id="property-heading" className="stitch-heading text-ink mt-2">2階建てから平屋へ</h2>
+            <p className="stitch-body text-ink-secondary mt-4">
+              土地も、建物も、フルリフォームも。<br />
+              新築のように、<br className="md:hidden" />家づくりを楽しめる中古住宅です。
+            </p>
+            <span className="inline-flex items-center gap-2 mt-6 min-h-[44px] text-sm text-ink tracking-[0.06em] border-b border-ink">
+              物件の詳細・内覧のご案内 <span aria-hidden="true">→</span>
+            </span>
+          </div>
+        </a>
+      </section>
+
       {/* ③ 職人思想 */}
       <section id="craft" className="stitch-section">
         <div className="stitch-container grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-center">
